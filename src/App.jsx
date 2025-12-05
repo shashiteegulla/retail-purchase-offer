@@ -1,33 +1,57 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
+import { useState, useEffect } from 'react'
 import './App.css'
-
+import { data } from './data/apiData';
+import { makeRewardsDetails, calculateRewardPoints } from "./utils";
+import RewardsComponent from './components/RewardsComponent';
+import CustomerTransactionsComponent from './components/CustomerTransactionsComponent';
 function App() {
-  const [count, setCount] = useState(0)
 
+  const [customerTransactions, setCutomerTransactions] = useState([])
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [rewardsData, setRewardsData] = useState(null)
+
+  const fetchdata = () => {
+    return new Promise((resolve) => {
+      setTimeout(() => resolve(data), 1000)
+    })
+  }
+  useEffect(() => {
+    let cancelled = false;
+    const loadData = async () => {
+      try {
+        const result = await fetchdata();
+        if (cancelled) return;
+        setCutomerTransactions(result);
+        const temp = makeRewardsDetails(result);
+        setRewardsData(temp)
+      } catch (e) {
+        // if (!cancelled) setError("Fetch data failed")
+      } finally {
+        if (!cancelled) setLoading(false)
+      }
+    }
+    loadData();
+    return () => {
+      cancelled = true;
+    }
+  }, [])
+
+  if (loading) return (<div className='loading'>Loading Customer transaction data</div>)
+  if (error) return (<div className='error'>{error}</div>)
+
+  const { summary, monthLabels, monthOrder } = rewardsData;
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+      <h2>Total Rewards for Each customer</h2>
+
+      <RewardsComponent
+        summary={summary}
+        monthOrder={monthOrder}
+        monthLabels={monthLabels}
+      />
+      <h2>All Customer Transactions</h2>
+      <CustomerTransactionsComponent transactions={customerTransactions} />
     </>
   )
 }
