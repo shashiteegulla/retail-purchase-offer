@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import './App.css'
 import { data } from './data/apiData';
-import { makeRewardsDetails, calculateRewardPoints } from "./utils";
+import { makeRewardsDetails } from "./utils";
 import RewardsComponent from './components/RewardsComponent';
 import CustomerTransactionsComponent from './components/CustomerTransactionsComponent';
 function App() {
@@ -26,7 +26,7 @@ function App() {
         const temp = makeRewardsDetails(result);
         setRewardsData(temp)
       } catch (e) {
-        // if (!cancelled) setError("Fetch data failed")
+        if (e) setError(e)
       } finally {
         if (!cancelled) setLoading(false)
       }
@@ -41,17 +41,18 @@ function App() {
   if (error) return (<div className='error'>{error}</div>)
 
   const { summary, monthLabels, monthOrder } = rewardsData;
+
   return (
     <>
-      <h2>Total Rewards for Each customer</h2>
+      <h2>All Customer Transactions</h2>
+      <CustomerTransactionsComponent transactions={customerTransactions} />
 
+      <h2>Total Rewards for Each customer</h2>
       <RewardsComponent
         summary={summary}
         monthOrder={monthOrder}
         monthLabels={monthLabels}
       />
-      <h2>All Customer Transactions</h2>
-      <CustomerTransactionsComponent transactions={customerTransactions} />
     </>
   )
 }

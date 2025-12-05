@@ -10,7 +10,7 @@ export default function CustomerTransactionsComponent({ transactions }) {
         >
             <thead>
                 <tr>
-                    <th style={thStyle}>Customer</th>
+                    <th style={thStyle}>Name</th>
                     <th style={thStyle}>Date</th>
                     <th style={thStyle}>Amount ($)</th>
                     <th style={thStyle}>Points</th>

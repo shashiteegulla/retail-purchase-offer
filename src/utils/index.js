@@ -7,14 +7,13 @@ export const calculateRewardPoints = (amount) => {
     } else if (amount > 50) {
         rewardPoints += amount - 50;
     }
-    //console.log("calculatRewards===>", rewardPoints)
     return rewardPoints
 }
 
-export const makeRewardsDetails = (transactions) => {
+export const makeRewardsDetails = (data) => {
     const summary = {};
-    const monthLabels = {}; // "2024-01" -> "Jan 2024"
-    transactions.forEach((tx) => {
+    const monthLabels = {};
+    data.forEach((tx) => {
         const { customer, amount, date } = tx;
         const pts = calculateRewardPoints(amount);
         console.log(pts)
@@ -22,7 +21,6 @@ export const makeRewardsDetails = (transactions) => {
         const monthKey = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
         const monthLabel = d.toLocaleString("default", { month: "short", year: "numeric" });
         monthLabels[monthKey] = monthLabel;
-        //console.log(monthLabels);
         console.log(summary)
         if (!summary[customer]) {
             summary[customer] = { months: {}, total: 0 };
@@ -31,8 +29,6 @@ export const makeRewardsDetails = (transactions) => {
         summary[customer].months[monthKey] = (summary[customer].months[monthKey] || 0) + pts;
         summary[customer].total += pts;
     });
-    console.log(monthLabels)
-    // sorted month keys so columns are ordered
     const allMonthKeys = Object.keys(monthLabels).sort();
 
     return { summary, monthLabels, monthOrcder: allMonthKeys };

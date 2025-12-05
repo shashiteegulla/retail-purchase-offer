@@ -9,13 +9,13 @@ export default function RewardsComponent({ summary, monthOrder, monthLabels }) {
         }}>
             <thead>
                 <tr>
-                    <th style={thStyle}>Customer</th>
+                    <th style={thStyle}>Name</th>
                     {monthOrder && monthOrder.length > 0 && monthOrder.map((m) => (
                         <th key={m} style={thStyle}>
                             {monthLabels[m]}
                         </th>
                     ))}
-                    <th style={thStyle}>Total Points</th>
+                    <th style={thStyle}>Total Reward Points</th>
                 </tr>
             </thead>
             <tbody>
@@ -39,13 +39,13 @@ export default function RewardsComponent({ summary, monthOrder, monthLabels }) {
 }
 
 export const thStyle = {
-    border: "1px solid #ccc",
+    border: "2px solid #f4f4f4",
     padding: "8px",
-    backgroundColor: "#f5f5f5",
-    textAlign: "left",
+    backgroundColor: "#ccc"
 };
 
 export const tdStyle = {
-    border: "1px solid #ccc",
+    border: "2px solid #ccc",
     padding: "8px",
+    backgroundColor: "#f5f5f5"
 };
